@@ -29,3 +29,25 @@ Object.entries(profile).forEach(([key, value]) => console.log(key, "→", value)
 // 4. Read a property with a variable key
 const key = "city"
 console.log("4. profile[key]:", profile[key])
+
+// Part 2 — Array of objects
+
+const cohort = [
+  { id: 1, name: "Aline", scores: { html: 90, css: 85, js: 70 }, city: "Kigali" },
+  { id: 2, name: "Eric", scores: { html: 70, css: 60, js: 88 }, city: "Huye" },
+  { id: 3, name: "Grace", scores: { html: 95, css: 92, js: 94 }, city: "Kigali" },
+  { id: 4, name: "Jean", scores: { html: 55, css: 65, js: 50 }, city: "Musanze" },
+]
+
+// 5. Average score of one student
+function getAverage(student) {
+  const scores = Object.values(student.scores)
+  const total = scores.reduce((sum, score) => sum + score, 0)
+  return Math.round(total / scores.length)
+}
+console.log("5. Aline's average:", getAverage(cohort[0]))
+
+// 6. New array with an average for each student
+const withAverages = cohort.map((student) => ({ ...student, average: getAverage(student) }))
+console.log("6. With averages:", withAverages)
+console.log("6. Original cohort has no average:", cohort[0].average)

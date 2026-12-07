@@ -51,3 +51,17 @@ console.log("5. Aline's average:", getAverage(cohort[0]))
 const withAverages = cohort.map((student) => ({ ...student, average: getAverage(student) }))
 console.log("6. With averages:", withAverages)
 console.log("6. Original cohort has no average:", cohort[0].average)
+
+// 7. Top student
+const topStudent = withAverages.reduce((best, student) =>
+  student.average > best.average ? student : best
+)
+console.log("7. Top student:", topStudent.name, topStudent.average)
+
+// 8. Group students by city
+const byCity = Object.groupBy(cohort, (student) => student.city)
+console.log("8. Grouped by city:", byCity)
+
+// 9. Lookup object of id → name
+const nameById = Object.fromEntries(cohort.map((student) => [student.id, student.name]))
+console.log("9. Lookup:", nameById)

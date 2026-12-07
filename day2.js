@@ -65,3 +65,29 @@ console.log("8. Grouped by city:", byCity)
 // 9. Lookup object of id → name
 const nameById = Object.fromEntries(cohort.map((student) => [student.id, student.name]))
 console.log("9. Lookup:", nameById)
+
+// Part 3 — References
+
+// 10. The reference bug
+const sameStudent = cohort[0]
+sameStudent.city = "Rubavu"
+console.log("10. Original city changed too:", cohort[0].city)
+
+// 11. Spread copy is only shallow
+const spreadCopy = { ...cohort[0] }
+spreadCopy.city = "Huye"
+console.log("11. Original city kept:", cohort[0].city)
+spreadCopy.scores.html = 10
+console.log("11. But scores are shared, original html:", cohort[0].scores.html)
+
+// 12. structuredClone makes a deep copy
+const deepCopy = structuredClone(cohort[0])
+deepCopy.scores.html = 100
+console.log("12. Copy html:", deepCopy.scores.html, "| original html:", cohort[0].scores.html)
+
+// 13. Return a new student with one score changed
+function updateScore(student, subject, value) {
+  return { ...student, scores: { ...student.scores, [subject]: value } }
+}
+const updatedStudent = updateScore(cohort[1], "css", 75)
+console.log("13. Updated css:", updatedStudent.scores.css, "| original css:", cohort[1].scores.css)
